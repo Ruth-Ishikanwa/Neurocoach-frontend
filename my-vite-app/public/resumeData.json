@@ -1,0 +1,198 @@
+{
+  "main": {
+    "name": "NeuroCoach",
+    "description": "We are Karel de Grote students working on the NeuroCoach project, focused on enhancing mindfulness and mental well-being through neuroscience-based coaching.",
+    "profilepic1": "ruth.jpg",
+    "profilepic2": "sofia.jpg",
+    "bio": "We are Ruth and Sofia developing NeuroCoach to integrate neuroscience and coaching techniques to help individuals improve focus and mental clarity. Based in Antwerp, we bring innovation and passion to our project.",
+    "contactmessage": "We'd love to hear from you! Reach out to learn more about NeuroCoach or to provide feedback on our project.",
+    "email1": "ruth.ishikanwa@student.kdg.be",
+    "email2": "sofiia.hmyria@student.kdg.be",
+    "phone": "555-555-5555",
+    "gitlab": "https://gitlab.com/neurocoach",
+    "address": {
+      "street": "Nationalstraat 2000",
+      "city": "Antwerp",
+      "state": "Flanders",
+      "zip": "2000"
+    },
+    "website": "http://www.timbakerdev.com",
+    "resumedownload": "http://timbakerdev.com",
+    "social": [
+      {
+        "name": "facebook",
+        "url": "https://github.com/nordicgiant2/react-nice-resume",
+        "className": "fa fa-facebook"
+      },
+      {
+        "name": "twitter",
+        "url": "http://twitter.com",
+        "className": "fa fa-twitter"
+      },
+      {
+        "name": "linkedin",
+        "url": "https://www.linkedin.com/in/tim-baker-8420009a/",
+        "className": "fa fa-linkedin"
+      },
+      {
+        "name": "instagram",
+        "url": "http://instagram.com/tbaker_x",
+        "className": "fa fa-instagram"
+      },
+      {
+        "name": "gitlab",
+        "url": "https://gitlab.com/neurocoach",
+        "className": "fa fa-github"
+      }
+    ]
+  },
+  "reportsInsights": {
+    "insightsMessage": "Track focus and meditation insights based on EEG analysis.",
+    "sessions": [
+      {
+        "date": "February 10, 2025",
+        "title": "Morning Focus Session",
+        "duration": "30 minutes",
+        "description": "Improved focus during the session with high alpha brainwave activity."
+      }
+    ],
+    "focusLevels": [
+      {
+        "name": "Focus",
+        "percentage": "80%",
+        "color": "#33cc33"
+      }
+    ]
+  },
+  "dashboard": {
+    "title": "Dashboard",
+    "welcomeMessage": "Welcome to Your Dashboard",
+    "description": "Track your progress and access coaching sessions.",
+    "features": [
+      "Monitor real-time EEG data",
+      "View past sessions",
+      "Access AI-powered coaching"
+    ]
+  },
+  "liveMonitoring": {
+    "title": "Live EEG Monitoring",
+    "chartData": {
+      "labels": ["1s", "2s", "3s", "4s", "5s", "6s"],
+      "datasets": [
+        {
+          "label": "Alpha Waves",
+          "data": [20, 30, 50, 40, 60, 45],
+          "borderColor": "blue"
+        },
+        {
+          "label": "Beta Waves",
+          "data": [10, 25, 40, 35, 50, 30],
+          "borderColor": "red"
+        }
+      ]
+    }
+  },
+  "coaching": {
+    "title": "AI Coaching Session",
+    "welcomeMessage": "Ask questions and receive AI-generated coaching responses.",
+    "exampleQuestions": [
+      "How can I improve my focus?",
+      "What are the best relaxation techniques?",
+      "How does brainwave training work?"
+    ]
+  },
+  "settings": {
+    "title": "Settings",
+    "description": "Configure your headset, meditation duration, and preferences.",
+    "options": [
+      "Headset Connectivity",
+      "Session Duration",
+      "Theme Preferences"
+    ]
+  },
+  "account": {
+    "title": "Account",
+    "description": "Manage your profile and subscription details.",
+    "options": [
+      "Edit Profile",
+      "Subscription Details",
+      "Privacy Settings"
+    ]
+  },
+  "portfolio": {
+    "projects": [
+      {
+        "title": "Canadian Wanderlust",
+        "category": "My Travel Blog for my post-university travels",
+        "image": "01.jpg",
+        "url": "https://www.canadianwanderlust.com"
+      },
+      {
+        "title": "Fury Fighting Gear",
+        "category": "(offline now) A fighting gear company I started",
+        "image": "02.jpg",
+        "url": "http://www.timbakerdev.com"
+      },
+      {
+        "title": "Original Thai Food",
+        "category": "Website I built for a restaurant I like in Thailand",
+        "image": "03.jpg",
+        "url": "http://www.timbakerdev.com/originalthaifood.github.io"
+      },
+      {
+        "title": "Resume Website",
+        "category": "A React based resume website template",
+        "image": "04.jpg",
+        "url": "http://www.timbakerdev.com"
+      },
+      {
+        "title": "Smirkspace",
+        "category": "(MVP Only) A React and Meteor based chat University project.",
+        "image": "05.jpg",
+        "url": "http://www.smirkspace.com"
+      },
+      {
+        "title": "Canadian Wanderlust",
+        "category": "My Travel Blog for my post-university travels",
+        "image": "06.jpg",
+        "url": "https://www.canadianwanderlust.com"
+      },
+      {
+        "title": "Fury Fighting Gear",
+        "category": "(offline now) A fighting gear company I started",
+        "image": "01.jpg",
+        "url": "http://www.timbakerdev.com"
+      },
+      {
+        "title": "Original Thai Food",
+        "category": "Website I built for a restaurant I like in Thailand",
+        "image": "02.jpg",
+        "url": "http://www.timbakerdev.com/originalthaifood.github.io"
+      },
+      {
+        "title": "Original Thai Food",
+        "category": "Website I built for a restaurant I like in Thailand",
+        "image": "03.jpg",
+        "url": "http://www.timbakerdev.com/originalthaifood.github.io"
+      },
+      {
+        "title": "Resume Website",
+        "category": "A React based resume website template",
+        "image": "04.jpg",
+        "url": "http://www.timbakerdev.com"
+      },
+      {
+        "title": "Smirkspace",
+        "category": "(MVP Only) A React and Meteor based chat University project.",
+        "image": "05.jpg",
+        "url": "http://www.smirkspace.com"
+      },
+      {
+        "title": "Canadian Wanderlust",
+        "category": "My Travel Blog for my post-university travels",
+        "image": "06.jpg",
+        "url": "https://www.canadianwanderlust.com"
+      }
+    ]
+  }
+}
