@@ -50,21 +50,22 @@ const MeditationSession: React.FC = () => {
             <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent z-0"></div>
 
             {/* 🌟 Glassmorphic Overlay Card */}
-            <div className="relative z-10 text-center max-w-lg px-10 py-12 bg-white/10 backdrop-blur-3xl rounded-3xl shadow-xl border border-white/20">
+            <div
+                className="relative z-10 text-center max-w-lg px-10 py-12 bg-white/10 backdrop-blur-3xl rounded-3xl shadow-xl border border-white/20">
                 <motion.h1
                     className="text-5xl font-extrabold text-white drop-shadow-lg"
-                    initial={{ opacity: 0, y: -20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 1 }}
+                    initial={{opacity: 0, y: -20}}
+                    animate={{opacity: 1, y: 0}}
+                    transition={{duration: 1}}
                 >
                     Let’s Meditate 🧘
                 </motion.h1>
 
                 <motion.p
                     className="mt-4 text-lg text-gray-200 drop-shadow"
-                    initial={{ opacity: 0 }}
-                    animate={{ opacity: 1 }}
-                    transition={{ delay: 0.5, duration: 1 }}
+                    initial={{opacity: 0}}
+                    animate={{opacity: 1}}
+                    transition={{delay: 0.5, duration: 1}}
                 >
                     Connect your Muse S headband and find inner peace.
                 </motion.p>
@@ -75,7 +76,7 @@ const MeditationSession: React.FC = () => {
                             isConnected ? "bg-green-500 hover:bg-green-600" : "bg-blue-400 hover:bg-blue-600"
                         }`}
                         onClick={connectMuse}
-                        whileTap={{ scale: 0.95 }}
+                        whileTap={{scale: 0.95}}
                     >
                         {isConnected ? "✅ Muse S Connected" : "Connect to Muse S"}
                     </motion.button>
@@ -84,11 +85,14 @@ const MeditationSession: React.FC = () => {
                         className="px-6 py-3 bg-black/70 text-white font-semibold rounded-full hover:bg-black/80 transition shadow-lg backdrop-blur-md"
                         onClick={startSession}
                         disabled={isSessionActive}
-                        whileTap={{ scale: 0.95 }}
+                        whileTap={{scale: 0.95}}
                     >
                         {isSessionActive ? "🧘 Session In Progress" : "Start Meditation"}
                     </motion.button>
                 </div>
+                <motion.button className="mt-4 p-2 text-white rounded-full hover:bg-gray-400/80 transition shadow-lg backdrop-blur-md" onClick={() => navigate('/')}>
+                    Go back
+                </motion.button>
             </div>
         </section>
     );

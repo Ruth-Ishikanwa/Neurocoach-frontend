@@ -1,6 +1,6 @@
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { useEffect, useState } from 'react';
-import { Toaster } from "react-hot-toast"; // ✅ Import react-hot-toast
+import { Toaster } from "react-hot-toast"; // custom warnings
 import '../App.css';
 import Home from '@/pages/Home';
 import Footer from '@/pages/Footer';
@@ -13,6 +13,7 @@ import SecurityContextProvider from './config/SecurityContextProvider.tsx';
 import Meditation from "@/pages/Meditation.tsx";
 import MeditationProgress from "@/pages/MeditationProgress.tsx";
 import Statistics from "@/pages/Statistics.tsx";
+import PersonalInfo from "@/pages/PersonalInfo.tsx";
 
 function App() {
     const [resumeData, setResumeData] = useState<any>(null);
@@ -44,12 +45,12 @@ function App() {
         <SecurityContextProvider>
             <BrowserRouter>
                 <main>
-                    {/* ✅ Toast Notifications */}
                     <Toaster position="top-center" reverseOrder={false} />
 
                     <Routes>
                         <Route path="/" element={<Home data={resumeData.main} />} />
                         <Route path="/account" element={<RouteGuard><Account /></RouteGuard>} />
+                        <Route path="/personal-info" element={<RouteGuard><PersonalInfo /></RouteGuard>} />
                         <Route path="/dashboard" element={<RouteGuard><Dashboard /></RouteGuard>} />
                         <Route path="/meditation" element={<RouteGuard><Meditation /></RouteGuard>} />
                         <Route path="/meditation/session" element={<RouteGuard><MeditationProgress /></RouteGuard>} />
