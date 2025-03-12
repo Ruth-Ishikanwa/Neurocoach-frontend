@@ -5,7 +5,6 @@ import '../App.css';
 import Home from '@/pages/Home';
 import Footer from '@/pages/Footer';
 import ReportsInsights from '@/pages/ReportsInsights';
-import Dashboard from '@/pages/Dashboard';
 import Coaching from '@/pages/Coaching';
 import Account from '@/pages/Account';
 import { RouteGuard } from '@/components/RouteGuard';
@@ -14,6 +13,7 @@ import Meditation from "@/pages/Meditation.tsx";
 import MeditationProgress from "@/pages/MeditationProgress.tsx";
 import Statistics from "@/pages/Statistics.tsx";
 import PersonalInfo from "@/pages/PersonalInfo.tsx";
+import Navbar from "@/components/Navbar.tsx";
 
 function App() {
     const [resumeData, setResumeData] = useState<any>(null);
@@ -51,7 +51,6 @@ function App() {
                         <Route path="/" element={<Home data={resumeData.main} />} />
                         <Route path="/account" element={<RouteGuard><Account /></RouteGuard>} />
                         <Route path="/personal-info" element={<RouteGuard><PersonalInfo /></RouteGuard>} />
-                        <Route path="/dashboard" element={<RouteGuard><Dashboard /></RouteGuard>} />
                         <Route path="/meditation" element={<RouteGuard><Meditation /></RouteGuard>} />
                         <Route path="/meditation/session" element={<RouteGuard><MeditationProgress /></RouteGuard>} />
                         <Route path="/meditation/summary" element={<RouteGuard><Statistics /></RouteGuard>} />
@@ -60,7 +59,7 @@ function App() {
                     </Routes>
                 </main>
 
-                <Footer data={resumeData.main} />
+                <Footer />
             </BrowserRouter>
         </SecurityContextProvider>
     );

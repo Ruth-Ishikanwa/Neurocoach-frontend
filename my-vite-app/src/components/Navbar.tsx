@@ -1,5 +1,5 @@
 import React, { useContext } from "react";
-import SecurityContext from "@/config/SecurityContext";
+import SecurityContext from "@/config/SecurityContext.ts";
 
 const Navbar: React.FC = () => {
     const { isAuthenticated, login, logout, isLoading } = useContext(SecurityContext);
@@ -10,7 +10,7 @@ const Navbar: React.FC = () => {
                 {/* Navigation Links */}
                 <ul id="nav" className="flex flex-wrap justify-center space-x-6">
                     {/* Public Pages */}
-                    {["home", "about", "portfolio", "contact"].map((section) => (
+                    {["home", "about", "dashboard", "portfolio", "contact"].map((section) => (
                         <li key={section}>
                             <a className="text-white hover:text-yellow-400" href={`/#${section}`}>
                                 {section.charAt(0).toUpperCase() + section.slice(1)}
@@ -20,7 +20,7 @@ const Navbar: React.FC = () => {
 
                     {/* Private Pages - Only Show When Logged In */}
                     {isAuthenticated && (
-                        ["account", "dashboard", "coaching"].map((section) => (
+                        ["account", "coaching"].map((section) => (
                             <li key={section}>
                                 <a className="text-white hover:text-yellow-400" href={`/${section}`}>
                                     {section.charAt(0).toUpperCase() + section.slice(1)}

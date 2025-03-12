@@ -1,10 +1,11 @@
 import React, { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 import ParticlesBg from "particles-bg";
-import Navbar from "./Navbar";
 import About from "@/pages/About.tsx";
 import Portfolio from "@/pages/Portfolio.tsx";
-import Contact from "@/pages/Contact.tsx"; // Import the Navbar component
+import Contact from "@/pages/Contact.tsx";
+import Dashboard from "@/pages/Dashboard.tsx";
+import DefaultLayout from "@/layouts/default.tsx";
 
 interface HeaderProps {
     data?: {
@@ -37,9 +38,9 @@ const Home: React.FC<HeaderProps> = ({ data }) => {
     const { gitlab, name, description } = data;
 
     return (
-        <div>
-        <header id="home" className="relative text-white h-screen flex flex-col justify-between">
-            <Navbar />
+        <DefaultLayout>
+            <div>
+                <header id="home" className="relative text-white h-screen flex flex-col justify-between">
             <ParticlesBg type="circle" bg={true} />
 
             <div className="flex flex-col items-center justify-center flex-grow text-center px-6">
@@ -58,17 +59,13 @@ const Home: React.FC<HeaderProps> = ({ data }) => {
                     </ul>
                 </AnimatedSection>
             </div>
-
-            <p className="absolute bottom-10 left-1/2 transform -translate-x-1/2">
-                <a className="text-white hover:text-yellow-400" href="#about">
-                    <i className="icon-down-circle text-3xl"></i>
-                </a>
-            </p>
         </header>
-            <About />
-            <Portfolio />
-            <Contact />
-        </div>
+                    <About />
+                    <Dashboard />
+                    <Portfolio />
+                    <Contact />
+            </div>
+        </DefaultLayout>
     );
 };
 

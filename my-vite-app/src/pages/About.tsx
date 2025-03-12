@@ -1,6 +1,6 @@
 import React from "react";
 import { FaLinkedin } from "react-icons/fa";
-import Navbar from "@/pages/Navbar.tsx";
+import DefaultLayout from "@/layouts/default.tsx";
 
 interface TeamMember {
     name: string;
@@ -26,9 +26,9 @@ const team: TeamMember[] = [
 
 const About: React.FC = () => {
     return (
+        <DefaultLayout>
         <section className="relative text-center py-32 px-6 overflow-hidden w-screen min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-black via-indigo-900 to-blue-800 text-white">
             <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-black to-transparent"></div>
-            <Navbar />
 
             <div className="container mx-auto max-w-6xl relative z-10">
                 <h2 className="text-6xl font-extrabold mb-12 drop-shadow-lg">A job is worth doing together</h2>
@@ -62,6 +62,7 @@ const About: React.FC = () => {
                 ))}
             </div>
         </section>
+        </DefaultLayout>
     );
 };
 

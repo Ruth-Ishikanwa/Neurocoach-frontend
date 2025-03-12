@@ -7,6 +7,7 @@ let eegSubscription;
 const EEGMonitor: React.FC = () => {
     const [ws, setWs] = useState<WebSocket | null>(null);
     const [client, setClient] = useState<MuseClient | null>(null);
+    const [isClient, setIsClient] = useState<boolean>(false);
     const [isConnected, setIsConnected] = useState<boolean>(false);
     const [isStreaming, setIsStreaming] = useState<boolean>(false);
     const chartRef = useRef<HTMLCanvasElement | null>(null);
@@ -59,6 +60,7 @@ const EEGMonitor: React.FC = () => {
         try {
             await museClient.connect();
             await museClient.start();
+            setIsClient(true);
             console.log("✅ Connected to Muse headband");
         } catch (error) {
             console.error("❌ Error connecting to Muse:", error);
@@ -114,11 +116,11 @@ const EEGMonitor: React.FC = () => {
             data: {
                 labels: bandPowerData.current.labels,
                 datasets: [
-                    { label: 'Delta (0.5-4 Hz)', data: bandPowerData.current.Delta, borderColor: 'blue', fill: false },
-                    { label: 'Theta (4-8 Hz)', data: bandPowerData.current.Theta, borderColor: 'purple', fill: false },
-                    { label: 'Alpha (8-12 Hz)', data: bandPowerData.current.Alpha, borderColor: 'green', fill: false },
-                    { label: 'Beta (12-30 Hz)', data: bandPowerData.current.Beta, borderColor: 'orange', fill: false },
-                    { label: 'Gamma (30-100 Hz)', data: bandPowerData.current.Gamma, borderColor: 'red', fill: false }
+                    { label: 'Delta (0.5-4 Hz)', data: bandPowerData.current.Delta, borderColor: '#6A0572', fill: false },
+                    { label: 'Theta (4-8 Hz)', data: bandPowerData.current.Theta, borderColor: '#A5668B', fill: false },
+                    { label: 'Alpha (8-12 Hz)', data: bandPowerData.current.Alpha, borderColor: '#EEC6CA', fill: false },
+                    { label: 'Beta (12-30 Hz)', data: bandPowerData.current.Beta, borderColor: '#B3DEC1', fill: false },
+                    { label: 'Gamma (30-100 Hz)', data: bandPowerData.current.Gamma, borderColor: '#93B5C6', fill: false }
                 ]
             },
             options: {
@@ -154,23 +156,39 @@ const EEGMonitor: React.FC = () => {
     const sendEegDataToServer = (eegData: any) => {
         if (ws && ws.readyState === WebSocket.OPEN) {
             ws.send(JSON.stringify(eegData));
-        } else {
-            console.error("❌ WebSocket is not connected.");
         }
     };
 
     return (
-        <div>
-            <h1>Muse EEG Real-Time Monitoring</h1>
-            <button onClick={connectMuse}>Connect to Headband</button>
-            <button onClick={initializeWebSocket} disabled={isConnected}>Connect to WebSocket</button>
-            <button onClick={startStreaming} disabled={!isConnected || isStreaming}>Start Streaming</button>
-            <button onClick={stopStreaming} disabled={!isStreaming}>Stop Streaming</button>
-            <div>
-                Connection Status: {isConnected ? '🟢 Connected' : '🔴 Disconnected'}
+        <section
+            className="text-center py-20 px-6 relative overflow-hidden text-white w-screen min-h-screen flex flex-col items-center bg-gradient-to-b from-indigo-500 to-purple-400">
+            <h1 className="text-5xl font-extrabold mb-8 drop-shadow-lg">Muse EEG Real-Time Monitoring</h1>
+            <div className="flex gap-6 mt-6">
+                <button onClick={connectMuse}
+                        className="bg-blue-500 text-white px-6 py-3 rounded-md hover:bg-blue-600 transition">
+                    Connect to Headband
+                </button>
+                <button onClick={initializeWebSocket} disabled={isConnected}
+                        className="bg-purple-600 text-white px-6 py-3 rounded-md hover:bg-purple-800 transition">
+                    Connect to WebSocket
+                </button>
+                <button onClick={startStreaming} disabled={!isConnected || isStreaming}
+                        className="bg-green-500 text-white px-6 py-3 rounded-md hover:bg-green-600 transition">Start
+                    Streaming
+                </button>
+                <button onClick={stopStreaming} disabled={!isStreaming}
+                        className="bg-red-500 text-white px-6 py-3 rounded-md hover:bg-red-600 transition">Stop
+                    Streaming
+                </button>
             </div>
-            <canvas ref={chartRef} width={400} height={200}></canvas>
-        </div>
+            <div className="mt-10 w-full max-w-4xl text-lg text-white">Muse
+                connection: {isClient ? '🟢 Connected' : '🔴 Disconnected'}</div>
+            <div className="mt-5 w-full max-w-4xl text-lg text-white">Websocket
+                connection: {isConnected ? '🟢 Connected' : '🔴 Disconnected'}</div>
+            <div className="mt-10 w-full max-w-7xl bg-white/80 backdrop-blur-lg shadow-lg p-6 rounded-xl">
+                <canvas ref={chartRef} width={400} height={200}></canvas>
+            </div>
+        </section>
     );
 };
 
