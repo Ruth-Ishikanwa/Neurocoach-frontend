@@ -1,7 +1,8 @@
 import React from "react";
-import {DiscordIcon, GithubIcon, Logo, TwitterIcon} from "@/components/icons.tsx";
+import {DiscordIcon, Logo, TwitterIcon} from "@/components/icons.tsx";
 import {Link} from "@nextui-org/link";
 import {siteConfig} from "@/config/site.ts";
+import {Gitlab} from "lucide-react";
 
 const Footer: React.FC = ({  }) => {
 
@@ -25,18 +26,13 @@ const Footer: React.FC = ({  }) => {
                         <Link isExternal href={siteConfig.links.discord} title="Instagram">
                             <DiscordIcon size={40} className="text-default-500"/>
                         </Link>
-                        <Link isExternal href={siteConfig.links.github} title="GitHub">
-                            <GithubIcon size={40} className="text-default-500"/>
+                        <Link isExternal href={siteConfig.links.github} title="GitLab">
+                            <Gitlab size={40} className="text-default-500"/>
                         </Link>
                     </a>
                     </div>
                 </div>
                 <div className="flex flex-row w-[65%] justify-end gap-16 text-nowrap">
-                    <div className="flex flex-col gap-2">
-                        <div className="font-bold uppercase text-[#9ca3af] pb-3">Company</div>
-                        <a href="#xxx" className="hover:underline">About Us</a>
-                        <a href="#xxx" className="hover:underline">Contact</a>
-                    </div>
                     <div className="flex flex-col gap-2">
                         <div className="font-bold uppercase text-[#9ca3af] pb-3">Newsletter</div>
                         <p className="text-gray-300 mb-2">Subscribe to our newsletter.</p>
