@@ -2,7 +2,7 @@ stages:
   - build
   - deploy
 
-# 🔹 Step 1: Build the frontend
+# 🔹 Step 1: Build the frontendupd
 frontend-build:
   image: node:18
   stage: build
