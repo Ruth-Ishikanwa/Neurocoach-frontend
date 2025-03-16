@@ -2,7 +2,7 @@ stages:
   - build
   - deploy
 
-build:
+frontend-build:
   image: node:18
   stage: build
   script:
@@ -10,9 +10,9 @@ build:
     - npm run build
   artifacts:
     paths:
-      - build/
+      - dist/
 
-deploy:
+frontend-deploy:
   image: node:18
   stage: deploy
   script:
