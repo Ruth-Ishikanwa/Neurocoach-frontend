@@ -10,7 +10,7 @@ frontend-build:
     - npm run build
   artifacts:
     paths:
-      - dist/
+      - dist/  # ✅ Vite outputs to "dist", not "build"
 
 frontend-deploy:
   image: node:18
