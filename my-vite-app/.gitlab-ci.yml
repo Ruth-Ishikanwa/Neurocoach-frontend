@@ -2,20 +2,24 @@ stages:
   - build
   - deploy
 
+# 🔹 Step 1: Build the frontend
 frontend-build:
   image: node:18
   stage: build
   script:
+    - cd my-vite-app  # ✅ Change to the correct directory
     - npm install
     - npm run build
   artifacts:
     paths:
-      - dist/  # ✅ Vite outputs to "dist", not "build"
+      - my-vite-app/dist/  # ✅ Save the correct build output
 
+# 🔹 Step 2: Deploy to Firebase Hosting
 frontend-deploy:
   image: node:18
   stage: deploy
   script:
+    - cd my-vite-app  # ✅ Change to the correct directory
     - npm install -g firebase-tools
     - firebase deploy --token $FIREBASE_DEPLOY_TOKEN
   only:
