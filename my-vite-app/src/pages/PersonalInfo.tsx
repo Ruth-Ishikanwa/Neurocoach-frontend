@@ -53,6 +53,7 @@ const PersonalInfo: React.FC = () => {
                 address: userInfo.address || '',
                 postalCode: userInfo.postalCode || '',
             })
+            console.log(userInfo)
         }
 
         setIsLoading(false)

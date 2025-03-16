@@ -1,36 +1,36 @@
 import React, { useContext } from "react";
 import SecurityContext from "@/config/SecurityContext.ts";
 
+import { Link as ScrollLink } from "react-scroll";
+
 const Navbar: React.FC = () => {
     const { isAuthenticated, login, logout, isLoading } = useContext(SecurityContext);
 
     return (
-        <nav id="nav-wrap" className="fixed top-0 w-full bg-black bg-opacity-50 py-4 flex justify-center items-center">
+        <nav className="fixed top-0 w-full bg-black bg-opacity-50 py-4 flex justify-center items-center">
             <div className="flex flex-col md:flex-row justify-center items-center w-full max-w-4xl">
                 {/* Navigation Links */}
-                <ul id="nav" className="flex flex-wrap justify-center space-x-6">
-                    {/* Public Pages */}
+                <ul className="flex flex-wrap justify-center space-x-6">
                     {["home", "about", "dashboard", "portfolio", "contact"].map((section) => (
                         <li key={section}>
-                            <a className="text-white hover:text-yellow-400" href={`/#${section}`}>
+                            <ScrollLink
+                                to={section}
+                                smooth={true}
+                                duration={800}
+                                className="text-white cursor-pointer hover:text-yellow-400"
+                            >
                                 {section.charAt(0).toUpperCase() + section.slice(1)}
-                            </a>
+                            </ScrollLink>
                         </li>
                     ))}
 
-                    {/* Private Pages - Only Show When Logged In */}
                     {isAuthenticated && (
-                        ["account", "coaching"].map((section) => (
-                            <li key={section}>
-                                <a className="text-white hover:text-yellow-400" href={`/${section}`}>
-                                    {section.charAt(0).toUpperCase() + section.slice(1)}
-                                </a>
-                            </li>
-                        ))
+                        <li>
+                            <a className="text-white hover:text-yellow-400" href="/account">Account</a>
+                        </li>
                     )}
                 </ul>
 
-                {/* Show login/logout button only when Keycloak is ready */}
                 {!isLoading && (
                     <div className="mt-4 md:mt-0 md:ml-6">
                         {!isAuthenticated ? (

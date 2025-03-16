@@ -1,27 +1,27 @@
 import { ReactNode, useContext, useEffect, useState } from "react";
 import SecurityContext from "../config/SecurityContext.ts";
+import { Navigate } from 'react-router-dom'
 
 export interface RouteGuardProps {
     children: ReactNode;
 }
 
 export function RouteGuard({ children }: RouteGuardProps) {
-    const { isAuthenticated, login, isLoading } = useContext(SecurityContext);
-    const [hasCheckedAuth, setHasCheckedAuth] = useState(false);
+    const { isAuthenticated, login } = useContext(SecurityContext)
+    const [isCheckingAuth, setIsCheckingAuth] = useState(true) // To handle async login flow
 
     useEffect(() => {
-        if (!isAuthenticated && !isLoading) {
-            setHasCheckedAuth(true); // Mark that we checked auth
+        if (!isAuthenticated) {
+            login() // Trigger Keycloak login
+        } else {
+            setIsCheckingAuth(false) // Authentication is confirmed
         }
-    }, [isAuthenticated, isLoading]);
+    }, [isAuthenticated, login])
 
-    if (isLoading) {
-        return <div className="text-center mt-10 text-gray-500">Checking authentication...</div>;
+    if (isCheckingAuth) {
+        return <div>Loading...</div> // Show a loading indicator while checking authentication
     }
 
-    if (!isAuthenticated && hasCheckedAuth) {
-        return null;
-    }
-
-    return <>{children}</>;
+    return isAuthenticated ? <>{children}</> : <Navigate to="/" replace /> // Redirect to home if not authenticated
 }
+
