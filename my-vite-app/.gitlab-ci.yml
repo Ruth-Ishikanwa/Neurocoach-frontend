@@ -2,28 +2,25 @@ stages:
   - build
   - deploy
 
-# 🔹 Step 1: Build the frontend
+default:
+  before_script:
+    - cd my-vite-app  # ✅ Set my-vite-app as the default working directory for all jobs
+
 frontend-build:
   image: node:18
   stage: build
-  before_script:
-    - cd my-vite-app  # ✅ Move into the correct directory for all steps
   script:
-    - ls -la  # ✅ Debug: List files to confirm correct directory
+    - ls -la  # ✅ To check if it sees package.json
     - npm install
     - npm run build
   artifacts:
     paths:
-      - my-vite-app/dist/  # ✅ Ensure the correct build output is saved
+      - my-vite-app/dist/
 
-# 🔹 Step 2: Deploy to Firebase Hosting
 frontend-deploy:
   image: node:18
   stage: deploy
-  before_script:
-    - cd my-vite-app  # ✅ Move into the correct directory before deploying
   script:
-    - ls -la  # ✅ Debug: Check files before deploying
     - npm install -g firebase-tools
     - firebase deploy --token $FIREBASE_DEPLOY_TOKEN
   only:
