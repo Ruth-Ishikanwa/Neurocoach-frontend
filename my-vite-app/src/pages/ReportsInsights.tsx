@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import Chart from 'chart.js/auto';
+import zoomPlugin from 'chartjs-plugin-zoom';
 import { MuseClient } from 'muse-js';
 
 let eegSubscription;
@@ -49,7 +50,6 @@ const EEGMonitor: React.FC = () => {
                 console.warn("⚠️ Invalid EEG data received.");
                 return;
             }
-            console.log("📊 Received Data:", response.processed_data);
             updateChart(response.processed_data, response.timestamp);
         };
     };
@@ -127,9 +127,24 @@ const EEGMonitor: React.FC = () => {
                 responsive: true,
                 scales: {
                     x: { title: { display: true, text: 'Time' } },
-                    y: { title: { display: true, text: 'Band Power (µV²)' }, min: 30, max: 140 }
+                    y: { title: { display: true, text: 'Band Power (µV²)' }, min: 30, max: 150 }
+                },
+                plugins: {
+                    zoom: {
+                        pan: {
+                            enabled: true,
+                            mode: 'x',
+                            modifierKey: 'ctrl'
+                        },
+                        zoom: {
+                            enabled: true,
+                            mode: 'xy',
+                            wheel: { enabled: true }
+                        }
+                    }
                 }
-            }
+            },
+            plugins: [zoomPlugin] // 🔥 Enables Zoom & Pan
         });
     };
 
@@ -159,32 +174,32 @@ const EEGMonitor: React.FC = () => {
         }
     };
 
+    const resetZoom = () => {
+        if (eegChart.current) {
+            eegChart.current.resetZoom();
+        }
+    };
+
     return (
-        <section
-            className="text-center py-20 px-6 relative overflow-hidden text-white w-screen min-h-screen flex flex-col items-center bg-gradient-to-b from-indigo-500 to-purple-400">
+        <section className="text-center py-20 px-6 relative overflow-hidden text-white w-screen min-h-screen flex flex-col items-center bg-gradient-to-b from-indigo-500 to-purple-400">
             <h1 className="text-5xl font-extrabold mb-8 drop-shadow-lg">Muse EEG Real-Time Monitoring</h1>
             <div className="flex gap-6 mt-6">
-                <button onClick={connectMuse}
-                        className="bg-blue-500 text-white px-6 py-3 rounded-md hover:bg-blue-600 transition">
-                    Connect to Headband
+                <button onClick={connectMuse} className="bg-blue-500 text-white px-6 py-3 rounded-md hover:bg-blue-600 transition">
+                    {isClient ? "✅ Muse S Connected" : "Connect to Muse S"}
                 </button>
-                <button onClick={initializeWebSocket} disabled={isConnected}
-                        className="bg-purple-600 text-white px-6 py-3 rounded-md hover:bg-purple-800 transition">
-                    Connect to WebSocket
+                <button onClick={initializeWebSocket} className="bg-blue-500 text-white px-6 py-3 rounded-md hover:bg-blue-600 transition">
+                    {isConnected ? "✅ Connected" : "Connect to Websocket"}
                 </button>
-                <button onClick={startStreaming} disabled={!isConnected || isStreaming}
-                        className="bg-green-500 text-white px-6 py-3 rounded-md hover:bg-green-600 transition">Start
-                    Streaming
+                <button onClick={startStreaming} disabled={!isConnected || isStreaming} className="bg-green-500 text-white px-6 py-3 rounded-md hover:bg-green-600 transition">
+                    Start Streaming
                 </button>
-                <button onClick={stopStreaming} disabled={!isStreaming}
-                        className="bg-red-500 text-white px-6 py-3 rounded-md hover:bg-red-600 transition">Stop
-                    Streaming
+                <button onClick={stopStreaming} disabled={!isStreaming} className="bg-red-500 text-white px-6 py-3 rounded-md hover:bg-red-600 transition">
+                    Stop Streaming
+                </button>
+                <button onClick={resetZoom} className="bg-yellow-500 text-white px-6 py-3 rounded-md hover:bg-yellow-600 transition">
+                    Reset Zoom
                 </button>
             </div>
-            <div className="mt-10 w-full max-w-4xl text-lg text-white">Muse
-                connection: {isClient ? '🟢 Connected' : '🔴 Disconnected'}</div>
-            <div className="mt-5 w-full max-w-4xl text-lg text-white">Websocket
-                connection: {isConnected ? '🟢 Connected' : '🔴 Disconnected'}</div>
             <div className="mt-10 w-full max-w-7xl bg-white/80 backdrop-blur-lg shadow-lg p-6 rounded-xl">
                 <canvas ref={chartRef} width={400} height={200}></canvas>
             </div>
@@ -193,4 +208,3 @@ const EEGMonitor: React.FC = () => {
 };
 
 export default EEGMonitor;
-
