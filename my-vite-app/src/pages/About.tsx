@@ -27,12 +27,12 @@ const team: TeamMember[] = [
 const About: React.FC = () => {
     return (
         <DefaultLayout>
-        <section className="relative text-center py-32 px-6 overflow-hidden w-screen min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-black via-indigo-900 to-blue-800 text-white">
-            <div className="absolute top-0 left-0 w-full h-1/2 bg-gradient-to-b from-black to-transparent"></div>
+        <section className="relative text-center py-32 px-6 overflow-hidden w-screen min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-white via-indigo-500 to-blue-300 text-blue-800">
+            <div className="absolute top-0 left-0 w-full h-1/3 bg-gradient-to-b from-white to-transparent"></div>
 
             <div className="container mx-auto max-w-6xl relative z-10">
                 <h2 className="text-6xl font-extrabold mb-12 drop-shadow-lg">A job is worth doing together</h2>
-                <p className="text-purple-200 text-xl max-w-3xl mx-auto font-semibold">
+                <p className="text-blue-700 text-xl max-w-3xl mx-auto font-semibold">
                     Meet the dedicated team at NeuroCoach, revolutionizing neuroscience-based coaching for enhanced mental well-being.
                 </p>
             </div>
@@ -55,7 +55,7 @@ const About: React.FC = () => {
                             <h3 className="mt-6 text-3xl font-bold text-white drop-shadow-md">{member.name}</h3>
                             <p className="text-gray-300 text-lg mt-2 font-medium">{member.role}</p>
                         </div>
-                        <a href={member.linkedin} className="absolute bottom-6 text-blue-300 text-4xl hover:text-blue-400 transition-all z-20">
+                        <a href={member.linkedin} className="absolute bottom-6 text-blue-500 text-4xl hover:text-blue-600 transition-all z-20">
                             <FaLinkedin />
                         </a>
                     </div>

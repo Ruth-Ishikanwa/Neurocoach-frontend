@@ -42,7 +42,7 @@ const Home: React.FC<HeaderProps> = ({data}) => {
         <DefaultLayout>
             <div>
                 <header id="home" className="relative text-white h-screen flex flex-col justify-between">
-                    <ParticlesBg type="circle" bg={true}/>
+                    <ParticlesBg type="circle" bg={true} config={{ r: 10, speed: 0.01 }}/>
 
                     <div className="flex flex-col items-center justify-center flex-grow text-center px-6">
                         <AnimatedSection>

@@ -11,6 +11,7 @@ import Meditation from "@/pages/Meditation.tsx";
 import MeditationProgress from "@/pages/MeditationProgress.tsx";
 import Statistics from "@/pages/Statistics.tsx";
 import PersonalInfo from "@/pages/PersonalInfo.tsx";
+import {EEGStreamingProvider} from "@/config/EEGStreamingContext.tsx";
 
 function App() {
     const [resumeData, setResumeData] = useState<any>(null);
@@ -26,6 +27,7 @@ function App() {
 
     return (
         <SecurityContextProvider>
+            <EEGStreamingProvider>
             <BrowserRouter>
                 <main>
                     <Toaster position="top-center" reverseOrder={false} />
@@ -41,6 +43,7 @@ function App() {
                     </Routes>
                 </main>
             </BrowserRouter>
+            </EEGStreamingProvider>
         </SecurityContextProvider>
     );
 }

@@ -6,7 +6,7 @@ const MeditationSummary: React.FC = () => {
     const navigate = useNavigate();
 
     return (
-        <section className="relative w-full min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-indigo-500 to-purple-700 text-white">
+        <section className="relative w-full min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-indigo-400 via-purple-300 to-pink-300 text-white">
             <motion.div
                 className="text-center max-w-md px-10 py-12 bg-white/20 backdrop-blur-lg rounded-3xl shadow-xl border border-white/20"
                 initial={{ opacity: 0, y: -20 }}
@@ -22,7 +22,7 @@ const MeditationSummary: React.FC = () => {
                     🎉 Meditation Complete!
                 </motion.h1>
 
-                <p className="mt-4 text-lg text-gray-200 drop-shadow">
+                <p className="mt-4 text-lg text-gray-600 drop-shadow">
                     You just finished a **peaceful** meditation session. Keep track of your progress!
                 </p>
 

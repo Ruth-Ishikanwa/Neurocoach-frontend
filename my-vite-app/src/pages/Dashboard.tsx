@@ -7,10 +7,10 @@ const Dashboard: React.FC = () => {
 
     return (
     <DefaultLayout>
-        <section className="text-center py-20 px-6 relative overflow-hidden text-white w-screen min-h-screen flex flex-col items-center bg-gradient-to-b from-blue-800 to-green-600">
+        <section className="text-center py-20 px-6 relative overflow-hidden text-white w-screen min-h-screen flex flex-col items-center bg-gradient-to-b from-blue-300 to-green-300">
             <div className="container mx-auto py-10 px-6 text-center">
                 <h2 className="text-5xl font-extrabold mb-6 drop-shadow-lg">Welcome to Your Dashboard 🚀</h2>
-                <p className="text-lg text-purple-200 max-w-3xl mx-auto font-medium">
+                <p className="text-lg text-purple-100 max-w-3xl mx-auto font-medium">
                     Track your progress and access personalized coaching sessions.
                 </p>
             </div>
