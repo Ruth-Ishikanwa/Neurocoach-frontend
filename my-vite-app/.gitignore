@@ -30,3 +30,6 @@ package-lock.json
 bun.lockb
 
 .env
+
+/server/.env
+/server/text-to-speech-neurocoach-1f7d688379fd.json

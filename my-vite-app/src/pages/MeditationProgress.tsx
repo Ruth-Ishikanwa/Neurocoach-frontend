@@ -11,6 +11,24 @@ const defaultAnimation = {
     visible: {
         opacity: 1,
     },
+}
+
+// Function to fetch synthesized speech from the backend with speed control
+const fetchTTS = async (text: string): Promise<string | null> => {
+    try {
+        const response = await fetch("http://localhost:5001/synthesize", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                text,
+            }),
+        });
+        const data = await response.json();
+        return data.audio || null;
+    } catch (error) {
+        console.error("🔴 Error fetching TTS audio:", error);
+        return null;
+    }
 };
 
 // Text animation component
@@ -52,25 +70,40 @@ const AnimatedText = ({
     );
 };
 
-const SESSION_DURATION = 125; // Meditation duration in seconds
+const SESSION_DURATION = 125;
 
 const MeditationProgress: React.FC = () => {
     const { isConnected, wsRef } = useEEGStreaming();
     const [progress, setProgress] = useState(0);
     const [currentGuidance, setCurrentGuidance] = useState("Breathe deeply and relax...");
+    const [audioSrc, setAudioSrc] = useState<string | null>(null);
     const [guidancePhrases, setGuidancePhrases] = useState<string[]>([]);
+    const [phrasesAudio, setPhrasesAudio] = useState<(string | null)[]>([]);
     const [phraseIndex, setPhraseIndex] = useState(0);
     const [animateText, setAnimateText] = useState(true);
+    const [isMuted, setIsMuted] = useState(false);
+    const audioRef = useRef<HTMLAudioElement>(null);
+    const audioPlayingRef = useRef<boolean>(false);
     const navigate = useNavigate();
 
     // Queue for incoming guidance messages
-    const pendingGuidanceRef = useRef<string[][]>([]);
+    const pendingGuidanceRef = useRef<Array<{ phrases: string[], audioSrcs: (string | null)[] }>>([]);
     const isDisplayingRef = useRef(false);
     const timerCompletedRef = useRef(false);
     const guidanceCompletedRef = useRef(false);
 
     // Track if we've received at least one guidance message
     const hasReceivedGuidanceRef = useRef(false);
+
+    // Toggle mute state
+    const toggleMute = () => {
+        setIsMuted(!isMuted);
+
+        // Immediately apply mute state to current audio if playing
+        if (audioRef.current) {
+            audioRef.current.muted = !isMuted;
+        }
+    };
 
     // Handle session timer
     useEffect(() => {
@@ -99,7 +132,7 @@ const MeditationProgress: React.FC = () => {
         if (!wsRef.current) return;
 
         const socket = wsRef.current;
-        socket.onmessage = (event) => {
+        const messageHandler = async (event: MessageEvent) => {
             try {
                 const data = JSON.parse(event.data);
 
@@ -117,8 +150,15 @@ const MeditationProgress: React.FC = () => {
                             return /[.,;?!]$/.test(trimmed) ? trimmed : trimmed + ".";
                         });
 
-                    // Add new phrases to the queue instead of immediately replacing current phrases
-                    pendingGuidanceRef.current.push(newPhrases);
+                    // Fetch TTS for each phrase separately with slower speed
+                    const audioPromises = newPhrases.map(phrase => fetchTTS(phrase));
+                    const audioSrcs = await Promise.all(audioPromises);
+
+                    // Add new phrases and their audio sources to the queue
+                    pendingGuidanceRef.current.push({
+                        phrases: newPhrases,
+                        audioSrcs: audioSrcs
+                    });
 
                     // If we're not currently displaying phrases, start processing the queue
                     if (!isDisplayingRef.current && guidancePhrases.length === 0) {
@@ -130,10 +170,12 @@ const MeditationProgress: React.FC = () => {
             }
         };
 
+        socket.addEventListener('message', messageHandler);
+
         return () => {
-            socket.onmessage = null;
+            socket.removeEventListener('message', messageHandler);
         };
-    }, [isConnected, guidancePhrases.length]);
+    }, [isConnected]);
 
     // Process the next set of guidance phrases from the queue
     const processNextGuidance = () => {
@@ -149,20 +191,71 @@ const MeditationProgress: React.FC = () => {
         }
 
         isDisplayingRef.current = true;
-        const nextPhrases = pendingGuidanceRef.current.shift();
+        const nextGuidance = pendingGuidanceRef.current.shift();
 
-        if (nextPhrases && nextPhrases.length > 0) {
-            setGuidancePhrases(nextPhrases);
+        if (nextGuidance && nextGuidance.phrases.length > 0) {
+            setGuidancePhrases(nextGuidance.phrases);
+            setPhrasesAudio(nextGuidance.audioSrcs);
             setPhraseIndex(0);
 
             // Reset animation state
             setAnimateText(false);
+
+            // Short delay to ensure state updates properly
             setTimeout(() => {
-                setCurrentGuidance(nextPhrases[0]);
+                setCurrentGuidance(nextGuidance.phrases[0]);
+                setAudioSrc(nextGuidance.audioSrcs[0]);
                 setAnimateText(true);
+
+                // Play audio as soon as we set animateText to true if not muted
+                if (audioRef.current && !isMuted) {
+                    audioRef.current.muted = false;
+                    audioRef.current.play().catch(e => {
+                        console.error("Audio playback error:", e);
+                    });
+                    audioPlayingRef.current = true;
+                }
             }, 100);
         }
     };
+
+    // Handle audio playback when src changes
+    useEffect(() => {
+        if (audioRef.current && audioSrc) {
+            audioRef.current.pause();
+            audioRef.current.load();
+            audioRef.current.muted = isMuted;
+
+            // We'll play the audio when animation starts, not here
+            audioPlayingRef.current = false;
+        }
+    }, [audioSrc, isMuted]);
+
+    // Effect to play audio when animateText becomes true
+    useEffect(() => {
+        if (animateText && audioRef.current && !audioPlayingRef.current && !isMuted) {
+            console.log("Text animation starting, playing audio for phrase:", phraseIndex);
+            audioRef.current.play().catch(e => {
+                console.error("Audio play error:", e);
+            });
+            audioPlayingRef.current = true;
+        }
+    }, [animateText, phraseIndex, isMuted]);
+
+    // Effect to apply mute changes to audio element
+    useEffect(() => {
+        if (audioRef.current) {
+            audioRef.current.muted = isMuted;
+
+            // If we're unmuting and the text is currently animating but audio isn't playing, start it
+            if (!isMuted && animateText && !audioPlayingRef.current) {
+                audioRef.current.play().catch(e => {
+                    console.error("Audio play error on unmute:", e);
+                });
+                audioPlayingRef.current = true;
+            }
+        }
+    }, [isMuted, animateText]);
 
     // Cycle through guidance phrases
     useEffect(() => {
@@ -172,6 +265,7 @@ const MeditationProgress: React.FC = () => {
             // Reset animation and prepare for next phrase
             setAnimateText(false);
 
+            // Wait for a short moment before moving to next phrase
             setTimeout(() => {
                 // Move to next phrase
                 setPhraseIndex((prev) => {
@@ -196,6 +290,7 @@ const MeditationProgress: React.FC = () => {
 
                             // Otherwise just loop back to beginning
                             setCurrentGuidance(guidancePhrases[0]);
+                            setAudioSrc(phrasesAudio[0]);
                             isDisplayingRef.current = false;
                             return 0;
                         }
@@ -203,16 +298,25 @@ const MeditationProgress: React.FC = () => {
 
                     // Continue with next phrase in current guidance
                     setCurrentGuidance(guidancePhrases[nextIndex]);
+                    setAudioSrc(phrasesAudio[nextIndex]);
                     return nextIndex;
                 });
 
+                // After setting the new phrase and audio source, start animation
+                // Audio will play automatically due to the useEffect watching animateText
                 setAnimateText(true);
             }, 500);
 
-        }, 6000); // Show each phrase for 6 seconds
+        }, 7000); // Show each phrase for 7 seconds (increased to accommodate slower voiceover)
 
         return () => clearTimeout(phraseTimer);
-    }, [phraseIndex, guidancePhrases, animateText, navigate]);
+    }, [phraseIndex, guidancePhrases, phrasesAudio, navigate]);
+
+    // Handle audio playback completion
+    const handleAudioEnd = () => {
+        console.log("Audio playback completed for phrase:", phraseIndex);
+        audioPlayingRef.current = false;
+    };
 
     return (
         <section className="relative w-full min-h-screen flex flex-col items-center justify-center bg-gradient-to-br from-indigo-400 via-purple-300 to-pink-300 text-white">
@@ -257,7 +361,7 @@ const MeditationProgress: React.FC = () => {
 
                 {/* AI-generated Meditation Guidance with character animation */}
                 <motion.div
-                    className="mt-6 text-xl text-gray-100 italic bg-gray-800/20 p-8 rounded-xl shadow-md min-h-[180px] flex items-center justify-center"
+                    className="mt-10 text-xl text-gray-100 italic bg-gray-800/20 p-8 rounded-xl shadow-md min-h-[180px] flex items-center justify-center"
                     initial={{ opacity: 0 }}
                     animate={{ opacity: 1 }}
                     transition={{ duration: 1 }}
@@ -271,6 +375,38 @@ const MeditationProgress: React.FC = () => {
                         )}
                     </div>
                 </motion.div>
+
+                {/* Audio player (hidden but functional) */}
+                {audioSrc && (
+                    <audio
+                        ref={audioRef}
+                        onEnded={handleAudioEnd}
+                        style={{ display: 'none' }}
+                    >
+                        <source src={audioSrc} type="audio/mpeg" />
+                    </audio>
+                )}
+
+                {/* Mute Toggle Button (Centered) */}
+                <div className="flex justify-center items-center mt-6">
+                    <button
+                        onClick={toggleMute}
+                        className="p-2 px-4 bg-white/30 hover:bg-white/40 rounded-full transition-colors duration-300 flex items-center justify-center space-x-2"
+                    >
+                        {isMuted ? (
+                            <>
+                                <span role="img" aria-label="muted">🔇</span>
+                                <span className="text-sm">Unmute</span>
+                            </>
+                        ) : (
+                            <>
+                                <span role="img" aria-label="sound on">🔊</span>
+                                <span className="text-sm">Mute</span>
+                            </>
+                        )}
+                    </button>
+                </div>
+
 
                 {/* Completion Message */}
                 {progress >= 100 && guidanceCompletedRef.current && (

@@ -1,7 +1,7 @@
 import React, { useRef, useEffect } from "react";
 import Chart from "chart.js/auto";
 import zoomPlugin from "chartjs-plugin-zoom";
-import {useEEGStreaming} from "@/config/EEGStreamingContext.tsx";
+import { useEEGStreaming } from "@/config/EEGStreamingContext.tsx";
 
 const EEGMonitor: React.FC = () => {
     const { connectMuse, startStreaming, stopStreaming, wsRef, isStreaming, isConnected, isClientConnected } = useEEGStreaming();
@@ -101,6 +101,13 @@ const EEGMonitor: React.FC = () => {
         });
     }, []);
 
+    // ✅ Reset Zoom Function
+    const resetZoom = () => {
+        if (eegChart.current) {
+            eegChart.current.resetZoom();
+        }
+    };
+
     return (
         <section className="text-center py-20 px-6 relative overflow-hidden text-white w-screen min-h-screen flex flex-col items-center bg-gradient-to-b from-indigo-400 to-purple-300">
             <h1 className="text-5xl font-extrabold mb-8 drop-shadow-lg">Muse EEG Real-Time Monitoring</h1>
@@ -109,11 +116,14 @@ const EEGMonitor: React.FC = () => {
                 <button onClick={connectMuse} className="bg-blue-500 text-white px-6 py-3 rounded-md hover:bg-blue-600 transition">
                     {isClientConnected ? "✅ Muse S Connected" : "Connect to Muse S"}
                 </button>
-                <button onClick={startStreaming} disabled={isStreaming} className="bg-green-500 text-white px-6 py-3 rounded-md hover:bg-green-600 transition">
-                    Start Streaming
+                <button onClick={startStreaming} disabled={isStreaming} className="bg-green-400 text-white px-6 py-3 rounded-md hover:bg-green-600 transition">
+                    {isStreaming ? "Streaming.." : "Start Streaming"}
                 </button>
-                <button onClick={stopStreaming} className="bg-red-500 text-white px-6 py-3 rounded-md hover:bg-red-600 transition">
-                    Stop Streaming
+                <button onClick={stopStreaming} className="bg-red-400 text-white px-6 py-3 rounded-md hover:bg-red-600 transition">
+                    {!isStreaming ? "Stopped.." : "Stop Streaming"}
+                </button>
+                <button onClick={resetZoom} className="bg-yellow-500 text-white px-6 py-3 rounded-md hover:bg-yellow-600 transition">
+                    Reset Zoom
                 </button>
             </div>
             <div className="mt-10 w-full max-w-7xl bg-white/80 backdrop-blur-lg shadow-lg p-6 rounded-xl">
