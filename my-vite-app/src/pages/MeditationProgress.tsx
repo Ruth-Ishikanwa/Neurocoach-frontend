@@ -2,6 +2,7 @@ import React, { useEffect, useState, useRef } from "react";
 import { motion } from "framer-motion";
 import { useNavigate } from "react-router-dom";
 import { useEEGStreaming } from "@/config/EEGStreamingContext.tsx";
+const BACKGROUND_MUSIC_URL = "/assets/music/meditation_loop.mp3"; // Place file inside public/assets/music/
 
 // Animation variants for text
 const defaultAnimation = {
@@ -82,7 +83,10 @@ const MeditationProgress: React.FC = () => {
     const [phraseIndex, setPhraseIndex] = useState(0);
     const [animateText, setAnimateText] = useState(true);
     const [isMuted, setIsMuted] = useState(false);
+    const [isMusicMuted, setIsMusicMuted] = useState(false);
+
     const audioRef = useRef<HTMLAudioElement>(null);
+    const musicRef = useRef<HTMLAudioElement>(null);
     const audioPlayingRef = useRef<boolean>(false);
     const navigate = useNavigate();
 
@@ -95,6 +99,24 @@ const MeditationProgress: React.FC = () => {
     // Track if we've received at least one guidance message
     const hasReceivedGuidanceRef = useRef(false);
 
+    const fadeOutMusic = () => {
+        if (!musicRef.current) return;
+
+        let fadeInterval = setInterval(() => {
+            // @ts-ignore
+            if (musicRef.current.volume > 0.05) {
+                // @ts-ignore
+                musicRef.current.volume -= 0.05; // Reduce volume gradually
+            } else {
+                // @ts-ignore
+                musicRef.current.volume = 0;
+                // @ts-ignore
+                musicRef.current.pause(); // Stop music completely
+                clearInterval(fadeInterval);
+            }
+        }, 500); // Reduce every 500ms (0.5 sec)
+    };
+
     // Toggle mute state
     const toggleMute = () => {
         setIsMuted(!isMuted);
@@ -105,12 +127,20 @@ const MeditationProgress: React.FC = () => {
         }
     };
 
+    const toggleMusicMute = () => {
+        setIsMusicMuted(!isMusicMuted);
+        if (musicRef.current) {
+            musicRef.current.muted = !isMusicMuted;
+        }
+    };
+
     // Handle session timer
     useEffect(() => {
         const interval = setInterval(() => {
             setProgress((prev) => {
                 if (prev >= 100) {
                     clearInterval(interval);
+                    fadeOutMusic(); // 🔽 Fade out music when session ends
                     timerCompletedRef.current = true;
 
                     // Only redirect if we've completed all guidance or never received any
@@ -259,6 +289,12 @@ const MeditationProgress: React.FC = () => {
 
     // Cycle through guidance phrases
     useEffect(() => {
+        if (musicRef.current) {
+            musicRef.current.volume = 0.2; // Lower volume so voiceover is clear
+            musicRef.current.loop = true;
+            musicRef.current.play().catch(e => console.error("Music playback error:", e));
+        }
+
         if (guidancePhrases.length === 0) return;
 
         const phraseTimer = setTimeout(() => {
@@ -276,11 +312,10 @@ const MeditationProgress: React.FC = () => {
                         // Check if there's more guidance in the queue
                         if (pendingGuidanceRef.current.length > 0) {
                             // Process the next set of phrases after a short delay
-                            setTimeout(processNextGuidance, 1000);
+                            setTimeout(processNextGuidance, 7000);
                             return prev; // Return current index as we'll reset it in processNextGuidance
                         } else {
                             // If no more guidance, loop back to beginning or complete
-                            guidanceCompletedRef.current = true;
 
                             // If the timer has already completed and we finished all guidance, navigate away
                             if (timerCompletedRef.current) {
@@ -387,23 +422,25 @@ const MeditationProgress: React.FC = () => {
                     </audio>
                 )}
 
-                {/* Mute Toggle Button (Centered) */}
-                <div className="flex justify-center items-center mt-6">
+                {/* Background Music Audio */}
+                <audio ref={musicRef} src={BACKGROUND_MUSIC_URL} autoPlay loop muted={isMusicMuted} />
+
+                {/* Controls */}
+                <div className="flex justify-center items-center mt-6 space-x-4">
+                    {/* Mute Voice Guidance */}
                     <button
                         onClick={toggleMute}
                         className="p-2 px-4 bg-white/30 hover:bg-white/40 rounded-full transition-colors duration-300 flex items-center justify-center space-x-2"
                     >
-                        {isMuted ? (
-                            <>
-                                <span role="img" aria-label="muted">🔇</span>
-                                <span className="text-sm">Unmute</span>
-                            </>
-                        ) : (
-                            <>
-                                <span role="img" aria-label="sound on">🔊</span>
-                                <span className="text-sm">Mute</span>
-                            </>
-                        )}
+                        {isMuted ? "🔇 Unmute Voice" : "🔊 Mute Voice"}
+                    </button>
+
+                    {/* Mute Background Music */}
+                    <button
+                        onClick={toggleMusicMute}
+                        className="p-2 px-4 bg-white/30 hover:bg-white/40 rounded-full transition-colors duration-300 flex items-center justify-center space-x-2"
+                    >
+                        {isMusicMuted ? "🎵 Unmute Music" : "🔕 Mute Music"}
                     </button>
                 </div>
 
