@@ -4,24 +4,19 @@ stages:
 
 default:
   before_script:
-    - cd my-vite-app  # ✅ Set my-vite-app as the default working directory for all jobs
+    - pwd # See where we are
+    - ls -la # List everything at current level
+    - cd my-vite-app || (echo "my-vite-app directory not found" && exit 1)
 
 frontend-build:
   image: node:18
   stage: build
   script:
-    - ls -la  # ✅ To check if it sees package.json
+    - pwd # See where we are after cd
+    - ls -la # Verify directory contents
+    - if [ -f "package.json" ]; then echo "Found package.json"; else echo "No package.json found"; fi
     - npm install
     - npm run build
   artifacts:
     paths:
       - my-vite-app/dist/
-
-frontend-deploy:
-  image: node:18
-  stage: deploy
-  script:
-    - npm install -g firebase-tools
-    - firebase deploy --token $FIREBASE_DEPLOY_TOKEN
-  only:
-    - main
