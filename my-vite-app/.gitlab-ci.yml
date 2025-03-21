@@ -1,7 +1,3 @@
-stages:
-  - build
-  - deploy
-
 default:
   before_script:
     - pwd # See where we are
@@ -19,4 +15,4 @@ frontend-build:
     - npm run build
   artifacts:
     paths:
-      - my-vite-app/dist/
+      - dist/
