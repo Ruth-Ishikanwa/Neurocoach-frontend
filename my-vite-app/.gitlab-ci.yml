@@ -1,3 +1,7 @@
+stages:
+  - build
+  - deploy
+
 default:
   before_script:
     - pwd # See where we are
