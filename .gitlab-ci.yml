@@ -12,7 +12,7 @@ frontend-build:
     - cd my-vite-app
     - echo "📦 Installing dependencies..."
     - npm install
-    - echo "⚙️ Building app..."
+    - echo "⚙️ Building Vite app..."
     - npm run build
   artifacts:
     paths:
