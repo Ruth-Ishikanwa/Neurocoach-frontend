@@ -5,21 +5,18 @@ stages:
 variables:
   VITE_BASE: "/"
 
-default:
-  before_script:
-    - cd my-vite-app || (echo "❌ Directory 'my-vite-app' not found" && exit 1)
-
 frontend-build:
   image: node:18
   stage: build
   script:
+    - cd my-vite-app
     - echo "📦 Installing dependencies..."
     - npm install
     - echo "⚙️ Building app..."
     - npm run build
   artifacts:
     paths:
-      - dist/  # ✅ fixed path — inside my-vite-app after cd
+      - my-vite-app/dist/
     expire_in: 1h
 
 frontend-deploy:
@@ -30,7 +27,7 @@ frontend-deploy:
     - echo "$GCP_SERVICE_KEY" | base64 -d > gcloud-service-key.json
     - gcloud auth activate-service-account --key-file=gcloud-service-key.json
     - gcloud config set project "$GCP_PROJECT_ID"
-    - gsutil -m rsync -r dist gs://$GCP_BUCKET_NAME
+    - gsutil -m rsync -r my-vite-app/dist gs://$GCP_BUCKET_NAME
   environment:
     name: production
   only:
