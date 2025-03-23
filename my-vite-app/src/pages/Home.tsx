@@ -5,7 +5,6 @@ import About from "@/pages/About.tsx";
 import Portfolio from "@/pages/Portfolio.tsx";
 import Contact from "@/pages/Contact.tsx";
 import Dashboard from "@/pages/Dashboard.tsx";
-import DefaultLayout from "@/layouts/default.tsx";
 import Footer from "@/pages/Footer.tsx";
 
 interface HeaderProps {

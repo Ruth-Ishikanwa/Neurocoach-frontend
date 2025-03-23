@@ -1,6 +1,5 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
-import DefaultLayout from "@/layouts/default.tsx";
 
 const Dashboard: React.FC = () => {
     const navigate = useNavigate(); // Hook for programmatic navigation
