@@ -2,21 +2,36 @@ stages:
   - build
   - deploy
 
+variables:
+  VITE_BASE: "/"
+
 default:
   before_script:
-    - pwd # See where we are
-    - ls -la # List everything at current level
-    - cd my-vite-app || (echo "my-vite-app directory not found" && exit 1)
+    - cd my-vite-app || (echo "❌ Directory 'my-vite-app' not found" && exit 1)
 
 frontend-build:
   image: node:18
   stage: build
   script:
-    - pwd # See where we are after cd
-    - ls -la # Verify directory contents
-    - if [ -f "package.json" ]; then echo "Found package.json"; else echo "No package.json found"; fi
+    - echo "📦 Installing dependencies..."
     - npm install
+    - echo "⚙️ Building app..."
     - npm run build
   artifacts:
     paths:
-      - dist/
+      - my-vite-app/dist/
+    expire_in: 1h
+
+frontend-deploy:
+  image: google/cloud-sdk:latest
+  stage: deploy
+  needs: [frontend-build]
+  script:
+    - echo "$GCP_SERVICE_KEY" | base64 -d > gcloud-service-key.json
+    - gcloud auth activate-service-account --key-file=gcloud-service-key.json
+    - gcloud config set project "$GCP_PROJECT_ID"
+    - gsutil -m rsync -r my-vite-app/dist gs://$GCP_BUCKET_NAME
+  environment:
+    name: production
+  only:
+    - main
