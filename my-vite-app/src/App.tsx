@@ -9,9 +9,10 @@ import { RouteGuard } from '@/components/RouteGuard';
 import SecurityContextProvider from './config/SecurityContextProvider.tsx';
 import Meditation from "@/pages/Meditation.tsx";
 import MeditationProgress from "@/pages/MeditationProgress.tsx";
-import Statistics from "@/pages/Statistics.tsx";
+import Statistics from "@/pages/SessionEnd.tsx";
 import PersonalInfo from "@/pages/PersonalInfo.tsx";
 import {EEGStreamingProvider} from "@/config/EEGStreamingContext.tsx";
+import StatisticsPage from "@/pages/Statistics.tsx";
 
 function App() {
     const [resumeData, setResumeData] = useState<any>(null);
@@ -39,6 +40,7 @@ function App() {
                         <Route path="/meditation" element={<RouteGuard><Meditation /></RouteGuard>} />
                         <Route path="/meditation/session" element={<RouteGuard><MeditationProgress /></RouteGuard>} />
                         <Route path="/meditation/summary" element={<RouteGuard><Statistics /></RouteGuard>} />
+                        <Route path="/meditation/statistics" element={<RouteGuard><StatisticsPage /></RouteGuard>} />
                         <Route path="/reports-insights" element={<RouteGuard><ReportsInsights /></RouteGuard>} />
                     </Routes>
                 </main>

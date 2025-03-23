@@ -6,8 +6,7 @@ const Dashboard: React.FC = () => {
     const navigate = useNavigate(); // Hook for programmatic navigation
 
     return (
-    <DefaultLayout>
-        <section className="text-center py-20 px-6 relative overflow-hidden text-white w-screen min-h-screen flex flex-col items-center bg-gradient-to-b from-blue-300 to-green-300">
+        <section className="text-center py-20 px-6 relative overflow-hidden text-white w-screen min-h-screen flex flex-col items-center bg-gradient-to-b from-blue-300 to-green-500">
             <div className="container mx-auto py-10 px-6 text-center">
                 <h2 className="text-5xl font-extrabold mb-6 drop-shadow-lg">Welcome to Your Dashboard 🚀</h2>
                 <p className="text-lg text-purple-100 max-w-3xl mx-auto font-medium">
@@ -50,7 +49,6 @@ const Dashboard: React.FC = () => {
                 </svg>
             </div>
         </section>
-    </DefaultLayout>
     );
 };
 
