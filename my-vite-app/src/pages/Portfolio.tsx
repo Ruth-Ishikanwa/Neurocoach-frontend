@@ -10,7 +10,7 @@ interface Project {
 
 const portfolioProjects: Project[] = [
     {
-        title: "Canadian Wanderlust",
+        title: "Resume Website",
         image: "01.jpg",
     },
     {
@@ -18,11 +18,11 @@ const portfolioProjects: Project[] = [
         image: "02.jpg",
     },
     {
-        title: "Original Thai Food",
-        image: "03.jpg",
+        title: "Canadian Wanderlust",
+        image: "06.jpg",
     },
     {
-        title: "Resume Website",
+        title: "Canadian Wanderlust",
         image: "04.jpg",
     },
     {
@@ -30,8 +30,8 @@ const portfolioProjects: Project[] = [
         image: "05.jpg",
     },
     {
-        title: "Canadian Wanderlust",
-        image: "06.jpg",
+        title: "Original Thai Food",
+        image: "03.jpg",
     }
 ];
 
@@ -57,14 +57,13 @@ const Portfolio: React.FC = () => {
         <section id="portfolio" className="py-16 bg-gray-100 text-center">
             <AnimatedSection>
                 <div className="container mx-auto px-6">
-                    <h1 className="text-3xl font-bold text-gray-900 mb-6">Check Out Some of My Works</h1>
+                    <h1 className="text-3xl font-bold text-gray-900 mb-6">Check Out Our Workflow</h1>
                     <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
                         {portfolioProjects.map((project, index) => (
                             <AnimatedSection key={index} className="bg-white p-4 rounded shadow-md">
                                 <a target="_blank" rel="noopener noreferrer">
-                                    <Zmage alt={project.title} src={`images/portfolio/${project.image}`} className="rounded" />
+                                    <Zmage src={`images/portfolio/${project.image}`} className="rounded" />
                                 </a>
-                                <div className="mt-2 text-lg font-semibold">{project.title}</div>
                             </AnimatedSection>
                         ))}
                     </div>
