@@ -1,10 +1,14 @@
 stages:
   - build
   - deploy
-
 variables:
   VITE_BASE: "/neurocoach-frontend/"
-
+  VITE_WS_URL: "wss://neurocoach-backend-552856132833.europe-west1.run.app/ws"
+  VITE_KC_URL: "http://34.78.239.97:8180"
+  VITE_KC_REALM: "neurocoach"
+  VITE_KC_CLIENT_ID: "neurocoach-app"
+  VITE_API_URL: "https://neurocoach-backend-552856132833.europe-west1.run.app"
+  VITE_AI_URL: "https://neurocoach-data-ai-552856132833.europe-west1.run.app"
 frontend-build:
   image: node:18
   stage: build
