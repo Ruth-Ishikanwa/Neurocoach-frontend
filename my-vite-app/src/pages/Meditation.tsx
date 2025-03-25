@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import {useEEGStreaming} from "@/config/EEGStreamingContext.tsx";
 
 const MeditationSession: React.FC = () => {
-    const { connectMuse, startStreaming, stopStreaming, wsRef, isStreaming, isClientConnected} = useEEGStreaming();
+    const {  startStreaming, wsRef, isClientConnected} = useEEGStreaming();
     const navigate = useNavigate();
 
     const startSession = () => {

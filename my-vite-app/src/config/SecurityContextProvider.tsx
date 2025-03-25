@@ -1,7 +1,7 @@
 import { ReactNode, useEffect, useState } from 'react'
 import SecurityContext from './SecurityContext'
-import keycloak from "../services/keycloak";
-import {addAccessTokenToAuthHeader, removeAccessTokenFromAuthHeader} from "../services/auth.ts";
+import keycloak from "@/services/keycloak.ts";
+import {addAccessTokenToAuthHeader, removeAccessTokenFromAuthHeader} from "@/services/auth";
 
 interface IWithChildren {
     children: ReactNode;

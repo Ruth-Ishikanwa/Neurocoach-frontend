@@ -2,6 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import {Phone, Mail, MapPin, Clock, User, MessageSquare, Send, Gitlab} from "lucide-react";
 import {DiscordIcon, TwitterIcon} from "@/components/icons.tsx";
+import DefaultLayout from "@/layouts/default.tsx";
 
 const contactData = {
   name: "NeuroCoach Team",
@@ -22,7 +23,8 @@ const Contact: React.FC = () => {
   const { street, city, state, zip } = address;
 
   return (
-      <section className="text-center py-32 px-6 relative overflow-hidden text-blue-950 w-screen min-h-screen flex flex-col items-center justify-start bg-gradient-to-b from-green-200 to-blue-200">
+      <DefaultLayout>
+      <section className="text-center py-32 px-6 relative overflow-hidden text-white w-screen min-h-screen flex flex-col items-center justify-start bg-gradient-to-b from-green-500 to-yellow-100">
         <div className="container mx-auto py-10 px-6 text-center">
           <motion.div
               initial={{ opacity: 0, y: -20 }}
@@ -30,7 +32,7 @@ const Contact: React.FC = () => {
               transition={{ duration: 1 }}
           >
             <h1 className="text-6xl font-extrabold mb-12 drop-shadow-lg">Connect with NeuroCoach</h1>
-            <p className="text-purple-950 text-xl max-w-3xl mx-auto font-semibold">{contactMessage}</p>
+            <p className="text-purple-100 text-xl max-w-3xl mx-auto font-semibold">{contactMessage}</p>
           </motion.div>
         </div>
         <div className="flex flex-col md:flex-row justify-center gap-10 mt-10 max-w-4xl">
@@ -39,10 +41,10 @@ const Contact: React.FC = () => {
               initial={{ opacity: 0, x: -50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 1 }}
-              className="text-center p-0 rounded-md shadow-2xl w-full md:w-1/2 flex flex-col overflow-hidden"
+              className="text-center p-0 rounded-md shadow-lg w-full md:w-1/2 flex flex-col overflow-hidden"
           >
             {/* Form Header Section with Matching Style */}
-            <div className="relative bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-blue-200 via-blue-100 via-green-200 to-green-200 p-8 pb-16">
+            <div className="relative bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-green-300 via-green-200 via-yellow-100 to-yellow-200 p-8 pb-16">
               <h3 className="text-2xl font-bold text-gray-600 mb-2">Send us a Message</h3>
               <p className="text-blue-950">We'll get back to you soon</p>
             </div>
@@ -95,7 +97,7 @@ const Contact: React.FC = () => {
             </div>
 
             {/* Form Submit Button */}
-            <div className="bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-blue-200 via-blue-100 via-green-200 to-green-200 p-4 flex justify-center mt-auto">
+            <div className="bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-green-300 via-green-200 via-yellow-100 to-yellow-200 p-4 flex justify-center mt-auto">
               <button className="bg-blue-500 px-6 py-2 rounded-full text-white hover:bg-blue-600 flex items-center">
                 <Send className="h-4 w-4 mr-2" />
                 Send Message
@@ -108,10 +110,10 @@ const Contact: React.FC = () => {
               initial={{ opacity: 0, x: 50 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 1 }}
-              className="text-center p-0 rounded-md shadow-2xl w-full md:w-1/2 flex flex-col overflow-hidden"
+              className="text-center p-0 rounded-md shadow-lg w-full md:w-1/2 flex flex-col overflow-hidden"
           >
             {/* Header Section with Wave Background */}
-            <div className="relative bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-blue-200 via-blue-100 via-green-200 to-green-200 p-8 pb-16">
+            <div className="relative bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-green-300 via-green-200 via-yellow-100 to-yellow-200 p-8 pb-16">
               <h3 className="text-2xl font-bold text-gray-600 mb-2">{name}</h3>
               <p className="text-blue-950">We're here for you</p>
             </div>
@@ -159,7 +161,7 @@ const Contact: React.FC = () => {
             </div>
 
             {/* Social Media Links */}
-            <div className="bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-blue-200 via-blue-100 via-green-200 to-green-200 p-4 flex justify-center space-x-4 mt-auto">
+            <div className="bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-green-300 via-green-200 via-yellow-100 to-yellow-200 p-4 flex justify-center space-x-4 mt-auto">
               <a href="#" className="p-2 bg-blue-500 text-white rounded-full hover:bg-blue-600">
                 <Gitlab size={20} className="text-white"/>
               </a>
@@ -173,6 +175,7 @@ const Contact: React.FC = () => {
           </motion.div>
         </div>
       </section>
+      </DefaultLayout>
   );
 };
 

@@ -1,279 +1,138 @@
-import React, { useState, useEffect, useContext } from 'react'
-import { useNavigate } from 'react-router-dom'
+import React, { useContext, useState } from 'react';
 import SecurityContext from '@/config/SecurityContext.ts'
-
-interface UserAttributes {
-    username: string;
-    email: string;
-    firstName: string;
-    lastName: string;
-    age: number | '';
-    gender: string;
-    country: string;
-    city: string;
-    address: string;
-    postalCode: string;
-}
+import {Navigate, useNavigate} from 'react-router-dom';
 
 const PersonalInfo: React.FC = () => {
-    const { userInfo, isAuthenticated, login, keycloak } = useContext(SecurityContext)
-    const navigate = useNavigate()
+    const { isAuthenticated, userInfo, loggedInUser, logout } = useContext(SecurityContext);
+    const navigate = useNavigate();
 
-    const [attributes, setAttributes] = useState<UserAttributes>({
-        username: '',
-        email: '',
-        firstName: '',
-        lastName: '',
-        age: '',
-        gender: '',
-        country: '',
-        city: '',
-        address: '',
-        postalCode: '',
-    })
 
-    const [isLoading, setIsLoading] = useState(true)
-
-    useEffect(() => {
-        if (!isAuthenticated) {
-            login()
-            return
-        }
-
-        if (userInfo) {
-            setAttributes({
-                username: userInfo.preferred_username || '',
-                email: userInfo.email || '',
-                firstName: userInfo.given_name || '',
-                lastName: userInfo.family_name || '',
-                age: userInfo.age || '',
-                gender: userInfo.gender || '',
-                country: userInfo.country || '',
-                city: userInfo.city || '',
-                address: userInfo.address || '',
-                postalCode: userInfo.postalCode || '',
-            })
-            console.log(userInfo)
-        }
-
-        setIsLoading(false)
-    }, [isAuthenticated, login, userInfo])
-
-    const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
-        const { name, value } = e.target
-        setAttributes((prev) => ({
-            ...prev,
-            [name]: value,
-        }))
-    }
-
-    const handleSave = async () => {
-        try {
-            // Fetch the user's access token for the Admin API
-            await keycloak.updateToken(5) // Refresh token if needed
-            const userToken = keycloak.token
-
-            // Construct the payload to update user attributes
-            const payload = {
-                username: attributes.username,
-                email: attributes.email,
-                firstName: attributes.firstName,
-                lastName: attributes.lastName,
-                attributes: {
-                    age: attributes.age ? [String(attributes.age)] : undefined,
-                    gender: attributes.gender ? [attributes.gender] : undefined,
-                    country: attributes.country ? [attributes.country] : undefined,
-                    city: attributes.city ? [attributes.city] : undefined,
-                    address: attributes.address ? [attributes.address] : undefined,
-                    postalCode: attributes.postalCode ? [attributes.postalCode] : undefined,
-                },
-            }
-
-            const userId = userInfo?.sub
-            if (!userId) {
-                throw new Error('User ID not found.')
-            }
-
-            // Call the Keycloak Admin API to update the user
-            const response = await fetch(
-                `${import.meta.env.VITE_KC_URL}/admin/realms/${keycloak.realm}/users/${userId}`,
-                {
-                    method: 'PUT',
-                    headers: {
-                        'Content-Type': 'application/json',
-                        Authorization: `Bearer ${userToken}`,
-                    },
-                    body: JSON.stringify(payload),
-                }
-            )
-
-            if (!response.ok) {
-                throw new Error(`Failed to update user: ${response.statusText}`)
-            }
-
-            alert('Your changes have been saved.')
-        } catch (error) {
-            console.error('Error saving user data:', error)
-            alert('Failed to save changes.')
-        }
-    }
-
-    if (isLoading) {
-        return <div>Loading...</div>
+    // Redirect to login if not authenticated
+    if (!isAuthenticated) {
+        return <Navigate to="/login" />;
     }
 
     return (
-        <div className="min-h-screen bg-purple-950 text-white py-12">
-            <div className="container mx-auto px-6">
-                <div className="flex justify-between items-center mb-8">
-                    <h1 className="text-4xl font-bold">My Account</h1>
-                </div>
+        <div className="min-h-screen bg-gradient-to-b from-gray-900 via-gray-800 to-gray-900 text-white px-4 py-8">
+            <div className="max-w-4xl mx-auto">
+                <header className="text-center mb-8">
+                    <h1 className="text-3xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-400">
+                        User Profile
+                    </h1>
+                    <p className="text-gray-300 mt-2">
+                        Manage your account information and preferences
+                    </p>
+                </header>
 
-                <div className="bg-purple-800 shadow-lg rounded-lg p-8">
-                    <h2 className="text-xl font-semibold mb-6 border-b border-gray-700 pb-2">User Information</h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-                        <div>
-                            <label className="block text-sm font-medium text-gray-300 mb-2" htmlFor="username">
-                                Username
-                            </label>
-                            <input
-                                type="text"
-                                id="username"
-                                name="username"
-                                value={attributes.username}
-                                onChange={handleInputChange}
-                                className="block w-4/5 bg-purple-300 text-black border border-gray-600 rounded-lg p-3 focus:ring-blue-500 focus:border-blue-500"
-                            />
+                <div className="bg-gray-800/70 backdrop-blur-md rounded-lg shadow-xl overflow-hidden border border-gray-700/50">
+                    {/* Profile header with avatar */}
+                    <div className="p-6 bg-gradient-to-r from-blue-900/30 to-purple-900/30 border-b border-gray-700 flex items-center">
+                        <div className="w-20 h-20 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 flex items-center justify-center text-3xl font-bold mr-4">
+                            {loggedInUser?.charAt(0) || 'U'}
                         </div>
                         <div>
-                            <label className="block text-sm font-medium text-gray-300 mb-2" htmlFor="email">
-                                Email Address
-                            </label>
-                            <input
-                                type="email"
-                                id="email"
-                                name="email"
-                                value={attributes.email}
-                                onChange={handleInputChange}
-                                className="block w-4/5 bg-purple-300 text-black border border-gray-600 rounded-lg p-3 focus:ring-blue-500 focus:border-blue-500"
-                            />
+                            <h2 className="text-2xl font-semibold">{loggedInUser || 'User'}</h2>
+                            <p className="text-gray-400">{userInfo?.email || 'No email available'}</p>
                         </div>
-                        <div>
-                            <label className="block text-sm font-medium text-gray-300 mb-2" htmlFor="firstName">
-                                First Name
-                            </label>
-                            <input
-                                type="text"
-                                id="firstName"
-                                name="firstName"
-                                value={attributes.firstName}
-                                onChange={handleInputChange}
-                                className="block w-4/5 bg-purple-300 text-black border border-gray-600 rounded-lg p-3 focus:ring-blue-500 focus:border-blue-500"
-                            />
-                        </div>
-                        <div>
-                            <label className="block text-sm font-medium text-gray-300 mb-2" htmlFor="lastName">
-                                Last Name
-                            </label>
-                            <input
-                                type="text"
-                                id="lastName"
-                                name="lastName"
-                                value={attributes.lastName}
-                                onChange={handleInputChange}
-                                className="block w-4/5 bg-purple-300 text-black border border-gray-600 rounded-lg p-3 focus:ring-blue-500 focus:border-blue-500"
-                            />
-                        </div>
-                        <div>
-                            <label className="block text-sm font-medium text-gray-300 mb-2" htmlFor="age">
-                                Age
-                            </label>
-                            <input
-                                type="number"
-                                id="age"
-                                name="age"
-                                value={attributes.age}
-                                onChange={handleInputChange}
-                                className="block w-4/5 bg-purple-300 text-black border border-gray-600 rounded-lg p-3 focus:ring-blue-500 focus:border-blue-500"
-                            />
+                        <div className="ml-auto">
+                            <button
+                                onClick={() => window.open(`${import.meta.env.VITE_KC_URL}/realms/${import.meta.env.VITE_KC_REALM}/account/#/security/signingin`, '_blank')}
+                                className="px-4 py-2 bg-blue-600 hover:bg-blue-700 rounded-lg mr-2 transition-colors"
+                            >
+                                Edit Profile
+                            </button>
+                            <button
+                                onClick={logout}
+                                className="px-4 py-2 bg-red-600 hover:bg-red-700 rounded-lg transition-colors"
+                            >
+                                Logout
+                            </button>
                         </div>
                     </div>
 
-                    <h2 className="text-xl font-semibold mb-6 border-b border-gray-700 pb-2">Contact Information</h2>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                        <div>
-                            <label className="block text-sm font-medium text-gray-300 mb-2" htmlFor="address">
-                                Address
-                            </label>
-                            <input
-                                type="text"
-                                id="address"
-                                name="address"
-                                value={attributes.address}
-                                onChange={handleInputChange}
-                                className="block w-4/5 bg-purple-300 text-black border border-gray-600 rounded-lg p-3 focus:ring-blue-500 focus:border-blue-500"
-                            />
-                        </div>
-                        <div>
-                            <label className="block text-sm font-medium text-gray-300 mb-2" htmlFor="city">
-                                City
-                            </label>
-                            <input
-                                type="text"
-                                id="city"
-                                name="city"
-                                value={attributes.city}
-                                onChange={handleInputChange}
-                                className="block w-4/5 bg-purple-300 text-black border border-gray-600 rounded-lg p-3 focus:ring-blue-500 focus:border-blue-500"
-                            />
-                        </div>
-                        <div>
-                            <label className="block text-sm font-medium text-gray-300 mb-2" htmlFor="country">
-                                Country
-                            </label>
-                            <input
-                                type="text"
-                                id="country"
-                                name="country"
-                                value={attributes.country}
-                                onChange={handleInputChange}
-                                className="block w-4/5 bg-purple-300 text-black border border-gray-600 rounded-lg p-3 focus:ring-blue-500 focus:border-blue-500"
-                            />
-                        </div>
-                        <div>
-                            <label className="block text-sm font-medium text-gray-300 mb-2" htmlFor="postalCode">
-                                Postal Code
-                            </label>
-                            <input
-                                type="text"
-                                id="postalCode"
-                                name="postalCode"
-                                value={attributes.postalCode}
-                                onChange={handleInputChange}
-                                className="block w-4/5 bg-purple-300 text-black border border-gray-600 rounded-lg p-3 focus:ring-blue-500 focus:border-blue-500"
-                            />
+                    {/* Profile info */}
+                    <div className="p-6">
+                            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                {/* Display user information from userInfo object */}
+                                <div className="space-y-4">
+                                    <div>
+                                        <h3 className="text-gray-400 text-sm">Full Name</h3>
+                                        <p>{`${userInfo?.given_name || ''} ${userInfo?.family_name || ''}`}</p>
+                                    </div>
+                                    <div>
+                                        <h3 className="text-gray-400 text-sm">Email</h3>
+                                        <p>{userInfo?.email || 'Not provided'}</p>
+                                    </div>
+                                    <div>
+                                        <h3 className="text-gray-400 text-sm">Username</h3>
+                                        <p>{userInfo?.preferred_username || 'Not provided'}</p>
+                                    </div>
+                                </div>
+                                <div className="space-y-4">
+                                    <div>
+                                        <h3 className="text-gray-400 text-sm">Email Verified</h3>
+                                        <p>{userInfo?.email_verified ? 'Yes' : 'No'}</p>
+                                    </div>
+                                    <div>
+                                        <h3 className="text-gray-400 text-sm">Account ID</h3>
+                                        <p className="text-sm font-mono">{userInfo?.sub || 'Not available'}</p>
+                                    </div>
+                                </div>
+                            </div>
+                    </div>
+
+                    {/* Account Settings Section */}
+                    <div className="p-6 border-t border-gray-700">
+                        <h3 className="text-xl font-semibold mb-4">Account Settings</h3>
+
+                        <div className="space-y-4">
+                            <div className="flex items-center justify-between p-4 bg-gray-700/50 rounded-lg">
+                                <div>
+                                    <h4 className="font-medium">Password Management</h4>
+                                    <p className="text-sm text-gray-400">Change your account password</p>
+                                </div>
+                                <button
+                                    className="px-4 py-2 bg-gray-600 hover:bg-gray-500 rounded-lg transition-colors"
+                                    onClick={() => window.open(`${import.meta.env.VITE_KC_URL}/realms/${import.meta.env.VITE_KC_REALM}/account/account-security/signing-in`, '_blank')}
+                                >
+                                    Change Password
+                                </button>
+                            </div>
+
+                            <div className="flex items-center justify-between p-4 bg-gray-700/50 rounded-lg">
+                                <div>
+                                    <h4 className="font-medium">Two-Factor Authentication</h4>
+                                    <p className="text-sm text-gray-400">Enhance your account security</p>
+                                </div>
+                                <button
+                                    className="px-4 py-2 bg-gray-600 hover:bg-gray-500 rounded-lg transition-colors"
+                                    onClick={() => window.open(`${import.meta.env.VITE_KC_URL}/realms/${import.meta.env.VITE_KC_REALM}/account/account-security/signing-in`, '_blank')}
+                                >
+                                    Setup 2FA
+                                </button>
+                            </div>
                         </div>
                     </div>
 
-                    <div className="flex justify-between mt-10">
-                        <button
-                            onClick={() => navigate('/account')}
-                            className="px-5 py-3 mr-2 bg-purple-950 text-white font-medium rounded-lg hover:bg-purple-600"
-                        >
-                            Go Back
-                        </button>
-                        <button
-                            type="button"
-                            onClick={handleSave}
-                            className="px-5 py-3 bg-purple-500 text-white font-semibold rounded-lg hover:bg-purple-300"
-                        >
-                            Save Changes
-                        </button>
+                    {/* Sessions Section */}
+                    <div className="p-6 border-t border-gray-700">
+                        <div className="flex items-center justify-between mb-4">
+                            <h3 className="text-xl font-semibold">Active Sessions</h3>
+                            <button
+                                className="px-4 py-2 bg-red-600/70 hover:bg-red-700 rounded-lg transition-colors"
+                                onClick={() => window.open(`${import.meta.env.VITE_KC_URL}/realms/${import.meta.env.VITE_KC_REALM}/account/account-security/device-activity`, '_blank')}
+                            >
+                                Manage Sessions
+                            </button>
+                        </div>
+                        <p className="text-gray-400">
+                            View and manage your active sessions. You can terminate any suspicious activity.
+                        </p>
                     </div>
                 </div>
             </div>
         </div>
-    )
-}
+    );
+};
 
-export default PersonalInfo
+export default PersonalInfo;

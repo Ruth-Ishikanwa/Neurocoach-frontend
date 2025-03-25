@@ -27,7 +27,7 @@ const team: TeamMember[] = [
 const About: React.FC = () => {
     return (
         <DefaultLayout>
-        <section className="relative text-center py-32 px-6 overflow-hidden w-screen min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-white via-indigo-500 to-blue-300 text-blue-800">
+        <section className="relative text-center py-32 px-6 overflow-hidden w-screen min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-white via-indigo-400 to-blue-300 text-blue-800">
             <div className="absolute top-0 left-0 w-full h-1/3 bg-gradient-to-b from-white to-transparent"></div>
 
             <div className="container mx-auto max-w-6xl relative z-10">

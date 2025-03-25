@@ -12,10 +12,10 @@ const Account: React.FC = () => {
     ];
 
     return (
-        <section className="text-center py-20 px-6 relative overflow-hidden text-white w-screen min-h-screen flex flex-col items-center bg-gradient-to-b from-blue-800 to-green-600">
+        <section className="text-center py-20 px-6 relative overflow-hidden text-white w-screen min-h-screen flex flex-col items-center bg-gradient-to-b from-purple-300 to-blue-400 ">
             <div className="container mx-auto py-10 px-6 text-center">
                 <h2 className="text-5xl font-extrabold mb-8 drop-shadow-lg">Welcome, {userInfo?.given_name || 'User'}! 👋</h2>
-                <p className="text-purple-200 text-lg max-w-3xl mx-auto font-medium">
+                <p className="text-purple-100 text-lg max-w-3xl mx-auto font-medium">
                     Manage your profile and settings effortlessly.
                 </p>
             </div>
