@@ -54,7 +54,6 @@ const AnimatedSection: React.FC<{ children: React.ReactNode; className?: string 
 
 const Portfolio: React.FC = () => {
     return (
-    <DefaultLayout>
         <section id="portfolio" className="py-16 bg-gray-100 text-center">
             <AnimatedSection>
                 <div className="container mx-auto px-6">
@@ -72,7 +71,6 @@ const Portfolio: React.FC = () => {
                 </div>
             </AnimatedSection>
         </section>
-    </DefaultLayout>
     );
 };
 

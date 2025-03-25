@@ -140,7 +140,6 @@ const MeditationProgress: React.FC = () => {
             setProgress((prev) => {
                 if (prev >= 100) {
                     clearInterval(interval);
-                    fadeOutMusic(); // 🔽 Fade out music when session ends
                     timerCompletedRef.current = true;
 
                     // Only redirect if we've completed all guidance or never received any
@@ -213,6 +212,7 @@ const MeditationProgress: React.FC = () => {
             isDisplayingRef.current = false;
             guidanceCompletedRef.current = true;
 
+            fadeOutMusic();
             // If timer has already completed, now we can navigate away
             if (timerCompletedRef.current) {
                 setTimeout(() => navigate("/meditation/summary"), 2000);
@@ -312,22 +312,23 @@ const MeditationProgress: React.FC = () => {
                         // Check if there's more guidance in the queue
                         if (pendingGuidanceRef.current.length > 0) {
                             // Process the next set of phrases after a short delay
-                            setTimeout(processNextGuidance, 7000);
+                            // setTimeout(processNextGuidance, 7000);
                             return prev; // Return current index as we'll reset it in processNextGuidance
                         } else {
-                            // If no more guidance, loop back to beginning or complete
+                            // Mark guidance as completed
+                            guidanceCompletedRef.current = true;
+                            isDisplayingRef.current = false;
+
+                            // Fade out music when the last guidance phrase finishes
+                            fadeOutMusic();
 
                             // If the timer has already completed and we finished all guidance, navigate away
                             if (timerCompletedRef.current) {
                                 setTimeout(() => navigate("/meditation/summary"), 2000);
-                                return prev;
                             }
 
-                            // Otherwise just loop back to beginning
-                            setCurrentGuidance(guidancePhrases[0]);
-                            setAudioSrc(phrasesAudio[0]);
-                            isDisplayingRef.current = false;
-                            return 0;
+                            // Return current index to prevent looping
+                            return prev;
                         }
                     }
 
@@ -373,8 +374,7 @@ const MeditationProgress: React.FC = () => {
                 <p className="mt-4 text-lg text-gray-600 drop-shadow">
                     {progress < 100 ? (
                         <>
-                            Relax, breathe, and focus. Your session will complete in{" "}
-                            <strong>{Math.ceil((100 - progress) * (SESSION_DURATION / 100))} seconds</strong>.
+                            Relax, breathe, and focus...
                         </>
                     ) : (
                         <>
@@ -440,7 +440,7 @@ const MeditationProgress: React.FC = () => {
                         onClick={toggleMusicMute}
                         className="p-2 px-4 bg-white/30 hover:bg-white/40 rounded-full transition-colors duration-300 flex items-center justify-center space-x-2"
                     >
-                        {isMusicMuted ? "🎵 Unmute Music" : "🔕 Mute Music"}
+                        {isMusicMuted ? "🔕 Unmute Music" : "🎵 Mute Music"}
                     </button>
                 </div>
 
