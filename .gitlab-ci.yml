@@ -3,7 +3,7 @@ stages:
   - deploy
 
 variables:
-  VITE_BASE: "/"
+  VITE_BASE: "/neurocoach-frontend/"
 
 frontend-build:
   image: node:18
@@ -27,7 +27,11 @@ frontend-deploy:
     - echo "$GCP_SERVICE_KEY" | base64 -d > gcloud-service-key.json
     - gcloud auth activate-service-account --key-file=gcloud-service-key.json
     - gcloud config set project "$GCP_PROJECT_ID"
+    - gsutil -m rm -r gs://$GCP_BUCKET_NAME/**
     - gsutil -m rsync -r my-vite-app/dist gs://$GCP_BUCKET_NAME
+    - gsutil web set -m index.html -e 404.html gs://$GCP_BUCKET_NAME
+
+
   environment:
     name: production
   only:
