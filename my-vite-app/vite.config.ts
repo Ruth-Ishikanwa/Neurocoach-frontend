@@ -2,9 +2,8 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import path from 'path'
 
-// https://vite.dev/config/
 export default defineConfig({
-  base: './', // ✅ This fixes the 404 on JS/CSS in GCS
+  base: '/neurocoach-frontend/',
   plugins: [react()],
   resolve: {
     alias: {
