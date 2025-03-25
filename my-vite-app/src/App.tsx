@@ -18,7 +18,7 @@ function App() {
     const [resumeData, setResumeData] = useState<any>(null);
 
     useEffect(() => {
-        fetch("/resumeData.json")
+        fetch(`${import.meta.env.BASE_URL}resumeData.json`)
             .then((res) => res.json())
             .then((data) => setResumeData(data))
             .catch((err) => console.error("Error loading resumeData:", err));
