@@ -11,8 +11,8 @@ const contactData = {
     state: "Flanders",
     zip: "2000",
   },
-  phone: "555-555-5555",
-  email: "contact@neurocoach.com",
+  phone: "+32470197040",
+  email: "contact.neurocoach@gmail.com",
   hours: "Mon-Fri: 9am-5pm",
   contactMessage: "We'd love to hear from you! Reach out to learn more about NeuroCoach or to provide feedback on our project.",
 };
